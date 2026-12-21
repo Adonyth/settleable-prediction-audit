@@ -36,7 +36,10 @@ claim only what the settled data supports.
 
 - [x] Scoring engine + hand-computed tests (`tests/`)
 - [x] Event pool v1 (32 events, resolution criteria verified 2026-12-21)
-- [ ] Prediction elicitation + freeze (target: 2026-12-27)
+- [x] Elicitation runner (`audit/elicit.py`, mock-rehearsed end-to-end
+  through freeze + settlement; real-model runs pending API access —
+  see `predictions/RUNBOOK.md`)
+- [ ] Prediction freeze (target: 2026-12-27)
 - [ ] Settlement of batch 1 (2027-01-07 – 2027-01-14)
 - [ ] Writeup (by 2027-01-25)
 
