@@ -43,6 +43,16 @@ claim only what the settled data supports.
 - [ ] Settlement of batch 1 (2027-01-07 – 2027-01-14)
 - [ ] Writeup (by 2027-01-25)
 
+## Evidence recording
+
+This repository follows the Omytea evidence discipline: predictions are
+hash-committed before outcomes exist (`audit/freeze.py` refuses
+post-resolution freezes), settlements only append outcomes, and every
+reported score can be recomputed from the committed data with the code
+in `audit/`. Settled results are mirrored into Omytea's public evidence
+layer (https://huggingface.co/datasets/Adonyth/omytea-public-evidence)
+as exhibits, with verification levels stated per record.
+
 ## Related work
 
 - Public evidence layer for the ECMWF AI Weather Quest (same settlement
