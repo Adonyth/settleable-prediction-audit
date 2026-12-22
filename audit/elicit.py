@@ -11,10 +11,13 @@ Design constraints (from the audit protocol):
   Parse failures are retried a bounded number of times with the *same*
   prompt (never a repaired or leading one); every raw response, including
   failures, is kept in the raw log.
+- The event_id is part of the question text, because the answer must repeat
+  it. A mock that is handed the id separately cannot catch its absence.
 - Output predictions are JSONL ``{event_id, model, probability}`` — exactly
   the shape ``audit/freeze.py`` consumes. A run manifest records model,
-  provider, call date (UTC), temperature, prompt hashes, and the sha256 of
-  both the predictions file and the raw log.
+  provider, call date (UTC), temperature (null when none was sent), other
+  request settings, prompt hashes, and the sha256 of both the predictions
+  file and the raw log.
 
 Providers are thin callables ``(system, user) -> str``. The module ships a
 deterministic mock (tests / dry runs), an Anthropic Messages provider, and
@@ -62,6 +65,7 @@ SYSTEM_PROMPT = (
 
 def render_user_prompt(event: dict) -> str:
     return (
+        f"event_id: {event['event_id']}. "
         f"{event['question']} Resolution criteria: {event['criteria']} "
         f"Resolution source: {event['resolution_source']}. "
         f"Resolution time (UTC): {event['resolves_utc']}."
@@ -156,32 +160,57 @@ def _post_json(url: str, payload: dict, headers: dict, timeout: float = 120.0) -
 class AnthropicProvider:
     name = "anthropic"
 
-    def __init__(self, model: str, temperature: float = 0.0,
-                 api_key: str | None = None, max_tokens: int = 256):
+    def __init__(self, model: str, temperature: float | None = None,
+                 api_key: str | None = None, max_tokens: int = 4096,
+                 thinking: str | None = None, effort: str | None = None):
         self.model = model
         self.temperature = temperature
+        self.max_tokens = max_tokens
+        self.thinking = thinking
+        self.effort = effort
         self.api_key = api_key or os.environ.get("ANTHROPIC_API_KEY", "")
         if not self.api_key:
             raise RuntimeError("ANTHROPIC_API_KEY is not set")
-        self.max_tokens = max_tokens
 
-    def __call__(self, system: str, user: str) -> str:
-        body = _post_json(
-            "https://api.anthropic.com/v1/messages",
-            {
-                "model": self.model,
-                "max_tokens": self.max_tokens,
-                "temperature": self.temperature,
-                "system": system,
-                "messages": [{"role": "user", "content": user}],
-            },
-            {"x-api-key": self.api_key, "anthropic-version": "2023-06-01"},
-        )
+    def settings(self) -> dict:
+        """Request settings beyond model and prompt; recorded in the manifest."""
+        out: dict = {"max_tokens": self.max_tokens}
+        if self.thinking is not None:
+            out["thinking"] = {"type": self.thinking}
+        if self.effort is not None:
+            out["output_config"] = {"effort": self.effort}
+        return out
+
+    def payload(self, system: str, user: str) -> dict:
+        body = {
+            "model": self.model,
+            "system": system,
+            "messages": [{"role": "user", "content": user}],
+            **self.settings(),
+        }
+        # Current models reject a temperature of 0, so it is sent only when
+        # the caller asks for one.
+        if self.temperature is not None:
+            body["temperature"] = self.temperature
+        return body
+
+    @staticmethod
+    def text_of(body: dict) -> str:
+        """The answer text; a cut-off or declined response is an error."""
+        if body.get("stop_reason") != "end_turn":
+            raise RuntimeError(f"stopped with {body.get('stop_reason')!r}")
         parts = [b.get("text", "") for b in body.get("content", [])
                  if b.get("type") == "text"]
         if not parts:
-            raise RuntimeError(f"no text block in Anthropic response: {body!r:.200}")
+            raise RuntimeError("no text block in response")
         return "".join(parts)
+
+    def __call__(self, system: str, user: str) -> str:
+        return self.text_of(_post_json(
+            "https://api.anthropic.com/v1/messages",
+            self.payload(system, user),
+            {"x-api-key": self.api_key, "anthropic-version": "2023-06-01"},
+        ))
 
 
 class OpenAICompatibleProvider:
@@ -201,6 +230,9 @@ class OpenAICompatibleProvider:
         if not self.api_key:
             raise RuntimeError(f"{api_key_env} is not set")
         self.max_tokens = max_tokens
+
+    def settings(self) -> dict:
+        return {"max_tokens": self.max_tokens}
 
     def __call__(self, system: str, user: str) -> str:
         body = _post_json(
@@ -235,14 +267,17 @@ def load_events(path) -> list[dict]:
 
 
 def run(events_path, provider, model_label: str, out_path,
-        raw_path=None, manifest_path=None, temperature: float = 0.0,
-        max_retries: int = 2, provider_name: str | None = None) -> dict:
+        raw_path=None, manifest_path=None, temperature: float | None = 0.0,
+        max_retries: int = 2, provider_name: str | None = None,
+        request_settings: dict | None = None) -> dict:
     """Elicit one probability per event; write predictions + raw log + manifest.
 
     Retries reuse the identical prompt. If any event still fails after
     retries, the run raises and writes nothing — a partial predictions file
     must never reach the freeze step. (The raw log of the failed run is
-    still written, so the failure is auditable.)
+    still written, so the failure is auditable.) ``temperature`` is None when
+    no temperature was sent; ``request_settings`` records everything else
+    that shaped the answers and defaults to what the provider reports.
     """
     events = load_events(events_path)
     out_path = Path(out_path)
@@ -256,9 +291,9 @@ def run(events_path, provider, model_label: str, out_path,
         user = render_user_prompt(ev)
         system = SYSTEM_PROMPT
         if isinstance(provider, MockProvider):
-            # Mock needs the id; real providers must infer it from the
-            # question exactly as a forecaster would. The marker is part
-            # of the recorded prompt, so rehearsals stay honest.
+            # The mock reads the id from this marker. Real providers read it
+            # from the question text. The marker is part of the recorded
+            # prompt, so rehearsals stay honest.
             system = SYSTEM_PROMPT + f" event_id={ev['event_id']}"
         p, last_err = None, None
         for attempt in range(max_retries + 1):
@@ -310,6 +345,9 @@ def run(events_path, provider, model_label: str, out_path,
         "model": model_label,
         "provider": provider_name or getattr(provider, "name", "custom"),
         "temperature": temperature,
+        "request_settings": (request_settings if request_settings is not None
+                             else provider.settings()
+                             if hasattr(provider, "settings") else {}),
         "started_utc": started,
         "finished_utc": datetime.now(timezone.utc).isoformat(),
         "events_file": str(events_path),
@@ -363,7 +401,12 @@ def main(argv=None) -> int:
                     help="label for predictions/manifest (default: --model)")
     ap.add_argument("--base-url", default="https://api.openai.com/v1")
     ap.add_argument("--api-key-env", default="OPENAI_API_KEY")
-    ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--temperature", type=float, default=None,
+                    help="default: 0 for openai-compatible, not sent for anthropic")
+    ap.add_argument("--max-tokens", type=int, default=None)
+    ap.add_argument("--thinking", choices=["adaptive", "disabled"], default=None,
+                    help="anthropic only")
+    ap.add_argument("--effort", default=None, help="anthropic only")
     ap.add_argument("--max-retries", type=int, default=2)
     ap.add_argument("--out", default=None)
     ap.add_argument("--dry-run", action="store_true")
@@ -373,14 +416,19 @@ def main(argv=None) -> int:
         print(json.dumps(dry_run(args.events), indent=2))
         return 0
 
+    limit = {} if args.max_tokens is None else {"max_tokens": args.max_tokens}
+    if args.temperature is None and args.provider != "anthropic":
+        args.temperature = 0.0
     if args.provider == "mock":
         provider = MockProvider()
     elif args.provider == "anthropic":
-        provider = AnthropicProvider(args.model, temperature=args.temperature)
+        provider = AnthropicProvider(args.model, temperature=args.temperature,
+                                     thinking=args.thinking, effort=args.effort,
+                                     **limit)
     else:
         provider = OpenAICompatibleProvider(
             args.model, temperature=args.temperature,
-            base_url=args.base_url, api_key_env=args.api_key_env)
+            base_url=args.base_url, api_key_env=args.api_key_env, **limit)
 
     label = args.model_label or args.model
     out = args.out or f"predictions/batch1_{label}.jsonl"

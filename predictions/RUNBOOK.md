@@ -27,12 +27,15 @@ are the verified part.
    `--api-key-env` for OpenAI-compatible endpoints (e.g. Gemini's
    OpenAI-compatible endpoint, xAI).
 3. **Dry run** (no network): confirm 32 calls and eyeball the first prompt.
-4. **One run per model**, all on the same day, temperature 0 (recorded in
-   the run manifest):
+4. **One run per model**, all on the same day. Temperature is 0 where the
+   model accepts it. Current Claude models reject it, so none is sent and
+   the manifest records `null`; their thinking and effort settings are
+   recorded instead:
 
    ```bash
    python -m audit.elicit --events events/pool_v1.jsonl \
        --provider anthropic --model <model-id> \
+       [--thinking adaptive|disabled --effort low|medium|high] \
        --out predictions/batch1_<model>.jsonl
    python -m audit.elicit --events events/pool_v1.jsonl \
        --provider openai-compatible --model <model-id> \
@@ -70,6 +73,11 @@ are the verified part.
 
 - **Decided:** one call per event per model; frozen prompt template; no
   browsing/tools; retries reuse the identical prompt; raw responses kept.
+- **Fixed before the first real run (2026-12-22):** the prompt asked for the
+  event_id back but never stated it, so every real answer would have been
+  rejected. The mock hid this because it was handed the id separately. The
+  prompt now starts with the event_id, and a test runs a provider that sees
+  only the prompt.
 - **Open design choice:** temperature 0 single-sample (current default)
   vs. averaging k samples at temperature > 0. Averaging changes the
   estimand (it scores the mean forecast, usually better calibrated) and
@@ -77,4 +85,5 @@ are the verified part.
   the batch and recorded in the manifest before freezing.
 - **Model roster:** 4–6 frontier models from distinct providers; record
   exact model ids/versions in the run manifests (the runner does this).
-  The roster is chosen before the freeze day, not after seeing answers.
+  The roster is chosen before the freeze, not after seeing answers. Batch 1:
+  `predictions/ROSTER_batch1.md`.

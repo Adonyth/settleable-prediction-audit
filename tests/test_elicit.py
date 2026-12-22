@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -77,7 +78,7 @@ def test_parse_rejects_non_numeric_and_bool():
 def test_prompt_contains_resolution_contract():
     ev = FIXTURE_EVENTS[0]
     user = elicit.render_user_prompt(ev)
-    for field in ("question", "criteria", "resolution_source", "resolves_utc"):
+    for field in ("event_id", "question", "criteria", "resolution_source", "resolves_utc"):
         assert ev[field] in user, field
     assert "No browsing" in elicit.SYSTEM_PROMPT
 
@@ -90,7 +91,60 @@ def test_pool_v1_loads_when_present():
     assert len({e["event_id"] for e in events}) == 32
 
 
+def test_every_pool_prompt_names_its_event():
+    # The parser demands the event_id back, so the text sent must contain it.
+    events = elicit.load_events(POOL)
+    for ev in events:
+        sent = elicit.SYSTEM_PROMPT + elicit.render_user_prompt(ev)
+        assert ev["event_id"] in sent, ev["event_id"]
+
+
 # --- runner ----------------------------------------------------------------
+
+class PromptOnlyProvider:
+    """Answers from the text it is sent and nothing else, like a real model."""
+
+    name = "prompt-only-test"
+
+    def __call__(self, system, user):
+        found = re.search(r"event_id: (\S+)\. ", user)
+        return json.dumps({"event_id": found.group(1) if found else "unknown",
+                           "probability": 0.4})
+
+
+def test_run_works_for_a_provider_that_only_sees_the_prompt():
+    with tempfile.TemporaryDirectory() as td:
+        m = elicit.run(make_pool(td), PromptOnlyProvider(), "p",
+                       Path(td) / "p.jsonl", temperature=None,
+                       max_retries=0, request_settings={"max_tokens": 9})
+        assert m["n_predictions"] == 3
+        assert m["temperature"] is None
+        assert m["request_settings"] == {"max_tokens": 9}
+
+
+def test_anthropic_payload_sends_only_what_was_asked():
+    p = elicit.AnthropicProvider("m", api_key="unused")
+    assert "temperature" not in p.payload("s", "u")
+    assert "thinking" not in p.payload("s", "u")
+    q = elicit.AnthropicProvider("m", api_key="unused", thinking="adaptive",
+                                 effort="medium", temperature=1.0)
+    body = q.payload("s", "u")
+    assert body["thinking"] == {"type": "adaptive"}
+    assert body["output_config"] == {"effort": "medium"}
+    assert body["temperature"] == 1.0
+
+
+def test_cut_off_or_declined_response_is_an_error():
+    ok = {"stop_reason": "end_turn", "content": [
+        {"type": "thinking", "thinking": ""}, {"type": "text", "text": "x"}]}
+    assert elicit.AnthropicProvider.text_of(ok) == "x"
+    for reason in ("max_tokens", "refusal", None):
+        try:
+            elicit.AnthropicProvider.text_of({**ok, "stop_reason": reason})
+        except RuntimeError:
+            continue
+        raise AssertionError(f"accepted stop_reason {reason!r}")
+
 
 def test_mock_run_end_to_end_and_freeze_accepts():
     with tempfile.TemporaryDirectory() as td:
