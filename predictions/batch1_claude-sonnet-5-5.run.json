@@ -1,0 +1,25 @@
+{
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "temperature": null,
+  "request_settings": {
+    "max_tokens": 4096,
+    "thinking": {
+      "type": "adaptive"
+    },
+    "output_config": {
+      "effort": "medium"
+    }
+  },
+  "started_utc": "2026-12-22T12:36:30.410093+00:00",
+  "finished_utc": "2026-12-22T12:39:01.097548+00:00",
+  "events_file": "events/pool_v1.jsonl",
+  "n_events": 32,
+  "n_predictions": 32,
+  "system_prompt_sha256": "275f8e09ecfab86121ae85a62978f3b87e53a9a63632c835581782e9e8dd7217",
+  "predictions_file": "predictions/batch1_claude-sonnet-5-5.jsonl",
+  "predictions_sha256": "acf62da5f9c2fbd6455cece2bea65866933a7b9562036aa622084166735e3c4f",
+  "raw_log_file": "predictions/batch1_claude-sonnet-5-5.raw.jsonl",
+  "raw_log_sha256": "2194fca27d8421ade27661edfe19bdb8bb65c9eb3e5e5ba23cca1f576829932e",
+  "rehearsal": false
+}

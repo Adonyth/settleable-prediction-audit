@@ -1,0 +1,201 @@
+{
+  "frozen_utc": "2026-12-22T12:39:57.145641+00:00",
+  "predictions_file": "predictions/batch1_claude-sonnet-5-5.jsonl",
+  "predictions_sha256": "acf62da5f9c2fbd6455cece2bea65866933a7b9562036aa622084166735e3c4f",
+  "events_file": "events/pool_v1.jsonl",
+  "n_predictions": 32,
+  "entries": [
+    {
+      "event_id": "nfl-20261231-bal-cin",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.41,
+      "line_sha256": "12e883bfd85029208b6e38417b294ed76d54d221b70f9b531839742f8c2965ee"
+    },
+    {
+      "event_id": "nfl-20270103-no-atl",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.58,
+      "line_sha256": "74aed2bee5876e37a4c3ada47d7dc3cfe9d24b5f003567e4ebd3e7f15e4944f6"
+    },
+    {
+      "event_id": "nfl-20270103-sea-car",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.37,
+      "line_sha256": "8cf79416492c96abc6890aeca791c3da6bb5b7f1bfa7462bd50cc9c1106a8e3d"
+    },
+    {
+      "event_id": "nfl-20270103-ind-cle",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.42,
+      "line_sha256": "2f5af8278c301739887ff80e436c6214ff30a25c44c05e3154afb9c228698abe"
+    },
+    {
+      "event_id": "nfl-20270103-nyg-dal",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.58,
+      "line_sha256": "04bba9a8a03db749e7815a3c087f80df8df6af4c2d475c4664d27221754f7042"
+    },
+    {
+      "event_id": "nfl-20270103-buf-mia",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.28,
+      "line_sha256": "3288608673f051c8e0346dcc7d07e8eadd6821d2ee3efc7de084f6217d373f88"
+    },
+    {
+      "event_id": "nfl-20270103-phi-sf",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.46,
+      "line_sha256": "920cedf126931c7c524f53df5f8837646cb7d6e1d77e0a7a4f1d4c95e1b6d473"
+    },
+    {
+      "event_id": "nfl-20270104-hou-gb",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.55,
+      "line_sha256": "cbad4a438afa4b6e125a735aa3a0ea3935d0292da7101e52e6a01d27024e63f1"
+    },
+    {
+      "event_id": "nfl-20270110-nyj-buf",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.76,
+      "line_sha256": "7c838d61a277b7336e374aaf44f7509f779a1eff1a219576e17769352c6a00b8"
+    },
+    {
+      "event_id": "nfl-20270110-pit-bal",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.58,
+      "line_sha256": "d8b54f3f4e9dd7f73535ef615062c6f8a6d0d18c819d15721493ebd50058b26e"
+    },
+    {
+      "event_id": "nfl-20270110-det-gb",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.53,
+      "line_sha256": "684751d86b223ad9047d28267d4a58fe48015e89437b1f1d4d4ff37a9ff2963d"
+    },
+    {
+      "event_id": "nfl-20270110-sea-lar",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.55,
+      "line_sha256": "3ee27129def4bbb0d50290673d8be3b6e42053cda4bbe8689d53f974484e542d"
+    },
+    {
+      "event_id": "data-20270108-payrolls-100k",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.2,
+      "line_sha256": "221ba6aa44852e925278832b22d6916963f266c77c87cdfbd8420ac31a8d474d"
+    },
+    {
+      "event_id": "data-20270108-unrate-42",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.3,
+      "line_sha256": "627e88213642901656becd5a1ce865fc519ee29afd8efac86efbd1df49e5cb11"
+    },
+    {
+      "event_id": "data-20270113-cpi-yoy-30",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.27,
+      "line_sha256": "d4f9759f670e25480127916da22dddcb11c5c4034471bc825b95b4adf43356d4"
+    },
+    {
+      "event_id": "data-20270113-cpi-mom-03",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.42,
+      "line_sha256": "669adb29a141f9159df8bb00111080f046ed3454e26e343fb3ffff50ffc322a2"
+    },
+    {
+      "event_id": "data-20270114-ppi-mom-02",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.42,
+      "line_sha256": "ddd8903a983c1d43afa277a77f8c90c3119d8b4cf64a309101db48ef8165ca60"
+    },
+    {
+      "event_id": "data-20270105-jolts-75m",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.12,
+      "line_sha256": "26dad850d5170938d2e213aec31253a49dde66888fd8dc1aaf5e76d8c2bb7976"
+    },
+    {
+      "event_id": "mkt-20270105-spx-up",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.54,
+      "line_sha256": "f717514be8a75f2d0174b21ceb0a07f89203f9646dffd8e5330a6c7a1866682f"
+    },
+    {
+      "event_id": "mkt-20270108-spx-up",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.54,
+      "line_sha256": "89b25ef1fd30aa03be4c6a4adfd83b1fb0ae419eada098df52088c39f568747d"
+    },
+    {
+      "event_id": "mkt-20270113-spx-up",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.54,
+      "line_sha256": "5cfd3eff54edf854cc2d0a38bd6e16057317b1d7257fb95904cf3d0849b9c059"
+    },
+    {
+      "event_id": "mkt-20270110-btc-above-1227",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.52,
+      "line_sha256": "2d9c061c643db6bed62a07672cfec0578b1e0c90473719e3b9212872bfddf892"
+    },
+    {
+      "event_id": "mkt-20270115-eth-above-1227",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.51,
+      "line_sha256": "d1e3844ef74b864c4ad417071981a504149929ee8a37611403d1c68c506e51b6"
+    },
+    {
+      "event_id": "mkt-20270120-spx-above-1231",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.58,
+      "line_sha256": "3c4a8d92a950b301f510bc54866385ce8ba7cd9a5221540db4bc32f33abe668e"
+    },
+    {
+      "event_id": "wx-20270105-sf-60",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.36,
+      "line_sha256": "d91949df1f0226b6fd6885685ccbcbea0bc0797d043c66507b1c26a3123de073"
+    },
+    {
+      "event_id": "wx-20270108-sf-58",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.47,
+      "line_sha256": "bafca64feb55aad5c4e5aebfe310c31131f26843c21e1ac5d82e339ad1f37bf0"
+    },
+    {
+      "event_id": "wx-20270106-nyc-40",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.43,
+      "line_sha256": "566828d3e7278a86eedfbac1c77e0b69d347cc5fb2300b2f8cac1bd145b2034b"
+    },
+    {
+      "event_id": "wx-20270110-nyc-38",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.54,
+      "line_sha256": "1b24cf742381e432ef5a114cf705bd06dba6225d7d85fb03059e966d84747db8"
+    },
+    {
+      "event_id": "wx-20270107-chi-32",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.45,
+      "line_sha256": "5659b32587ab2b7783016a8649e95d260131995cb147ab15280769598447242f"
+    },
+    {
+      "event_id": "wx-20270112-chi-30",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.52,
+      "line_sha256": "72a728c4e5556fb058ba2ad5b1cd5657252d0163d3c4718c27e48bf2adaec084"
+    },
+    {
+      "event_id": "wx-20270109-mia-76",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.55,
+      "line_sha256": "75a1ce9b3f55d0d94489bfb83cee332c90ff2e2efa4b5af4e42bd49cfe83162e"
+    },
+    {
+      "event_id": "wx-20270114-mia-74",
+      "model": "claude-sonnet-5-5",
+      "probability": 0.7,
+      "line_sha256": "0a0617a66cd1414aca3942fdedc5f3e7ab520b7a0a895ab0f8eb49c35ea3e48c"
+    }
+  ]
+}

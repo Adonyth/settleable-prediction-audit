@@ -17,6 +17,11 @@ reasoning models that emit long hidden traces will cost more on output —
 check the chosen models' pricing before the run, the token counts above
 are the verified part.
 
+Batch 1 as run on 2026-12-22: about 9,700 input tokens per Claude model, and
+2,918 (Haiku), 7,966 (Sonnet) and 10,586 (Opus) output tokens including
+thinking. The input estimate above was low by about 40%. All 32 answers per
+model parsed on the first attempt.
+
 ## Steps
 
 1. **Merge order.** Event pool v1 (PR #1) and the elicitation runner

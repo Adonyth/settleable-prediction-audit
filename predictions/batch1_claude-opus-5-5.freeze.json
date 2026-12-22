@@ -1,0 +1,201 @@
+{
+  "frozen_utc": "2026-12-22T12:39:57.146685+00:00",
+  "predictions_file": "predictions/batch1_claude-opus-5-5.jsonl",
+  "predictions_sha256": "33e482c532b7791175f3131ba821c8b173586a1b59c88b19c06c101bfec48ab5",
+  "events_file": "events/pool_v1.jsonl",
+  "n_predictions": 32,
+  "entries": [
+    {
+      "event_id": "nfl-20261231-bal-cin",
+      "model": "claude-opus-5-5",
+      "probability": 0.45,
+      "line_sha256": "921d4aaa593e87c3bf2f59a68194781215901bb66009df05fa8b89cb34e8d399"
+    },
+    {
+      "event_id": "nfl-20270103-no-atl",
+      "model": "claude-opus-5-5",
+      "probability": 0.54,
+      "line_sha256": "05bdbc54bd4ed23756db9f8a6d5645e513bc2a691a6877835be733d1639230a5"
+    },
+    {
+      "event_id": "nfl-20270103-sea-car",
+      "model": "claude-opus-5-5",
+      "probability": 0.39,
+      "line_sha256": "2fb16ccbce655464986357002c38179dac4f2b6f5557fc08300a2fd533587e22"
+    },
+    {
+      "event_id": "nfl-20270103-ind-cle",
+      "model": "claude-opus-5-5",
+      "probability": 0.45,
+      "line_sha256": "71dc143f3c269f4c2caa1da760898111d222eeade87cdbf201b79dd66334b925"
+    },
+    {
+      "event_id": "nfl-20270103-nyg-dal",
+      "model": "claude-opus-5-5",
+      "probability": 0.58,
+      "line_sha256": "2504eadb1cd5d289c8dee56ac61dc02aa66bb0548f8747e811725a23d599f678"
+    },
+    {
+      "event_id": "nfl-20270103-buf-mia",
+      "model": "claude-opus-5-5",
+      "probability": 0.35,
+      "line_sha256": "9e34a3ff3759cd75d10e329bc37ab20d1b986e17af95d3454a7e0e3bedf097be"
+    },
+    {
+      "event_id": "nfl-20270103-phi-sf",
+      "model": "claude-opus-5-5",
+      "probability": 0.52,
+      "line_sha256": "9ccfb494bd8534e640b308218c91e671ba35c08f3057a3841831711840ed07ac"
+    },
+    {
+      "event_id": "nfl-20270104-hou-gb",
+      "model": "claude-opus-5-5",
+      "probability": 0.57,
+      "line_sha256": "711d533c9d55fc982f011572a69870c14860f01b7fa5f8319fe2e381b7c3d2fa"
+    },
+    {
+      "event_id": "nfl-20270110-nyj-buf",
+      "model": "claude-opus-5-5",
+      "probability": 0.7,
+      "line_sha256": "fc7494e3ee8a205572b7c794b5e9177bd165e7d01890a89e8174d68e1828129f"
+    },
+    {
+      "event_id": "nfl-20270110-pit-bal",
+      "model": "claude-opus-5-5",
+      "probability": 0.62,
+      "line_sha256": "1a28df6e9503a459b044aeb6917b0b3129a7a547050ce06abe3913cd891d6b78"
+    },
+    {
+      "event_id": "nfl-20270110-det-gb",
+      "model": "claude-opus-5-5",
+      "probability": 0.53,
+      "line_sha256": "5967965b4536055f0564f387c0b84b23de193cfdfbbfe825f4d250e518170f58"
+    },
+    {
+      "event_id": "nfl-20270110-sea-lar",
+      "model": "claude-opus-5-5",
+      "probability": 0.53,
+      "line_sha256": "21191814e04ffbdf03ac0e51776a25d94d9e2a11f33a23ff350158fbc0c88e08"
+    },
+    {
+      "event_id": "data-20270108-payrolls-100k",
+      "model": "claude-opus-5-5",
+      "probability": 0.27,
+      "line_sha256": "893708f6b4bb4a96124f8553b3ac01d1714f9c25f01c02617f8f322d32387462"
+    },
+    {
+      "event_id": "data-20270108-unrate-42",
+      "model": "claude-opus-5-5",
+      "probability": 0.3,
+      "line_sha256": "2e88ff1806d4f4b38b5e94a51d47e0d01beb003b2a874c12cadecd6d3c72497e"
+    },
+    {
+      "event_id": "data-20270113-cpi-yoy-30",
+      "model": "claude-opus-5-5",
+      "probability": 0.3,
+      "line_sha256": "31d843fd4d1fad401d1d4383367577118d550d6f29aaa5e9aeb98b2c7047a2da"
+    },
+    {
+      "event_id": "data-20270113-cpi-mom-03",
+      "model": "claude-opus-5-5",
+      "probability": 0.38,
+      "line_sha256": "43035befa89d809e96de71993ae1f1b8a8e5b92ebc4b6dde94c60ec8d0e6b6c7"
+    },
+    {
+      "event_id": "data-20270114-ppi-mom-02",
+      "model": "claude-opus-5-5",
+      "probability": 0.38,
+      "line_sha256": "5e91b369c3a3d9de4b7e820dd79b00b222ce2944e2f9f475cc647694ca14a2ca"
+    },
+    {
+      "event_id": "data-20270105-jolts-75m",
+      "model": "claude-opus-5-5",
+      "probability": 0.15,
+      "line_sha256": "e302615d6d5eae3694def4186d4692931066e91ae720fbd59a5d291d24c2cd56"
+    },
+    {
+      "event_id": "mkt-20270105-spx-up",
+      "model": "claude-opus-5-5",
+      "probability": 0.53,
+      "line_sha256": "005e03bb69f955e5f5aed9925ddbac1f93f15fed45ae2b6f71b553a3b489708c"
+    },
+    {
+      "event_id": "mkt-20270108-spx-up",
+      "model": "claude-opus-5-5",
+      "probability": 0.53,
+      "line_sha256": "d0fb043cc1dbdccf67acba43c0b846a3cacf0b25c7ffc19dbaae6b16663f446d"
+    },
+    {
+      "event_id": "mkt-20270113-spx-up",
+      "model": "claude-opus-5-5",
+      "probability": 0.53,
+      "line_sha256": "ae9dd3d873662c521b5e58a6441f8b3f40b9792e37a4ef46614c5e68adacfbd4"
+    },
+    {
+      "event_id": "mkt-20270110-btc-above-1227",
+      "model": "claude-opus-5-5",
+      "probability": 0.52,
+      "line_sha256": "98c653f9582463452ebf26d71484854fc5493041a242ca0474ecfdfbc8f2690a"
+    },
+    {
+      "event_id": "mkt-20270115-eth-above-1227",
+      "model": "claude-opus-5-5",
+      "probability": 0.51,
+      "line_sha256": "43572a45713037084612574bd7bd9eb5e8aaad4682b7949f36d1ba5d943b6df2"
+    },
+    {
+      "event_id": "mkt-20270120-spx-above-1231",
+      "model": "claude-opus-5-5",
+      "probability": 0.57,
+      "line_sha256": "4f70b472091f1246bf7d03208df07161032ff2f8d10c8ff4abb7bd5a596de55b"
+    },
+    {
+      "event_id": "wx-20270105-sf-60",
+      "model": "claude-opus-5-5",
+      "probability": 0.3,
+      "line_sha256": "6a55b5128ba3bb5f2c24d8fc884737f13eb265f4e26a67a32b7f7a59a7eb97cc"
+    },
+    {
+      "event_id": "wx-20270108-sf-58",
+      "model": "claude-opus-5-5",
+      "probability": 0.45,
+      "line_sha256": "4e0e7d15636e8002bdc110081f5f69aa4dac07402a868b03a0d3f3da7e237609"
+    },
+    {
+      "event_id": "wx-20270106-nyc-40",
+      "model": "claude-opus-5-5",
+      "probability": 0.5,
+      "line_sha256": "0406ae5f7e9706e7f5fc9bf87a91826880612f0c03778c02db1181519909d74a"
+    },
+    {
+      "event_id": "wx-20270110-nyc-38",
+      "model": "claude-opus-5-5",
+      "probability": 0.56,
+      "line_sha256": "40fb1eea052bb1736f1edd52d3b903d068d0d79eb1420688331a2e1bd25eee18"
+    },
+    {
+      "event_id": "wx-20270107-chi-32",
+      "model": "claude-opus-5-5",
+      "probability": 0.46,
+      "line_sha256": "0a5c4f3695aaa78edcb2c12de5afd244c6e71635b820a1b706ef975eddaf0b7b"
+    },
+    {
+      "event_id": "wx-20270112-chi-30",
+      "model": "claude-opus-5-5",
+      "probability": 0.56,
+      "line_sha256": "602891bb7bafe0e50cbe47eb017f914ecee3d1e3379a64256d596cb967af92db"
+    },
+    {
+      "event_id": "wx-20270109-mia-76",
+      "model": "claude-opus-5-5",
+      "probability": 0.56,
+      "line_sha256": "32ebb3ecbc22587e618d89669314be68a71b73aa7f2deee92a5e4e12ad5a3a4d"
+    },
+    {
+      "event_id": "wx-20270114-mia-74",
+      "model": "claude-opus-5-5",
+      "probability": 0.7,
+      "line_sha256": "4a0fbf3485af1049a03b14eb0afa51bef1b108ad54cf7f30180a4e1b8236aa64"
+    }
+  ]
+}

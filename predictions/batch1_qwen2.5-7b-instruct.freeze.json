@@ -1,0 +1,201 @@
+{
+  "frozen_utc": "2026-12-22T12:39:57.148218+00:00",
+  "predictions_file": "predictions/batch1_qwen2.5-7b-instruct.jsonl",
+  "predictions_sha256": "546632dfda692c7dd37d4c255c7457d21850abd9d005271c2acfa6f79c50bb17",
+  "events_file": "events/pool_v1.jsonl",
+  "n_predictions": 32,
+  "entries": [
+    {
+      "event_id": "nfl-20261231-bal-cin",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "5cc04bbd4fa7a7dec2c76725df0d5b9f56f5bd8754dbcac4746c8d47b273c4ad"
+    },
+    {
+      "event_id": "nfl-20270103-no-atl",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.45,
+      "line_sha256": "2345e0759ac2cd3c06a5bce34460c5a8f0024929394200f312ebdd92d1dd2d31"
+    },
+    {
+      "event_id": "nfl-20270103-sea-car",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.45,
+      "line_sha256": "6fc4aa946be71df792f46a5ea8d98041d9e422939238f93b0f52f930ff2495c1"
+    },
+    {
+      "event_id": "nfl-20270103-ind-cle",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.4,
+      "line_sha256": "e56011982118e822b273d5c1cc123f9dfb02b8f3a0f2d864f575ed4c92f7b5a4"
+    },
+    {
+      "event_id": "nfl-20270103-nyg-dal",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "47ffef76caebec8328e1aa921071ea4c441a1757c2d5933a07f83cabe4a5f724"
+    },
+    {
+      "event_id": "nfl-20270103-buf-mia",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.45,
+      "line_sha256": "96b7dcf1ca031844abf30d4cb6fcc6dab633ec0488d1051ebc37b2629162c282"
+    },
+    {
+      "event_id": "nfl-20270103-phi-sf",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "63bb059f308515a332d78b5fa91e1fddd99568e3a7f09a6c46ed5d009e1b6d99"
+    },
+    {
+      "event_id": "nfl-20270104-hou-gb",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "4342888f00704a604ea4efce1e7fc19751c3018305ba08e023ff02bb080614ab"
+    },
+    {
+      "event_id": "nfl-20270110-nyj-buf",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "eea810e4433ffff23d342dde1484be6aec7bb76b5b17b2ef504bfd7bf2c358b2"
+    },
+    {
+      "event_id": "nfl-20270110-pit-bal",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.4,
+      "line_sha256": "4739078cbd1343dc63d99c3ad8ce6faa40c3668024713ee15b73f94a5d5496d6"
+    },
+    {
+      "event_id": "nfl-20270110-det-gb",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.65,
+      "line_sha256": "804129c533ce4ea99d0f49664ac4a173e7b6235a94686ed9c09702e4292a5d03"
+    },
+    {
+      "event_id": "nfl-20270110-sea-lar",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "22eaa6962a7073162d2da949d930823b696535d91795d83dad5310a588e39b6e"
+    },
+    {
+      "event_id": "data-20270108-payrolls-100k",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.9,
+      "line_sha256": "d146afcb36a05d22d9521cfdb5af178b9a9cbddf136db360e7b7ca08662196a0"
+    },
+    {
+      "event_id": "data-20270108-unrate-42",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "c57d3eb65e11d275c426657a9669453fa91d988e8d177fba5a03a628bd371628"
+    },
+    {
+      "event_id": "data-20270113-cpi-yoy-30",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.8,
+      "line_sha256": "3cffbfb9e39b3577c48e52cdca501dabfc2f0975e5c46bcc83bb159d7c2154b2"
+    },
+    {
+      "event_id": "data-20270113-cpi-mom-03",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.8,
+      "line_sha256": "b4b7b273325bb02e16e37c26f90cc8c3261a413f54ee766f91639a076b4996aa"
+    },
+    {
+      "event_id": "data-20270114-ppi-mom-02",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.8,
+      "line_sha256": "7f54afbd5e93e5a3da012be9e52a2db8ce1eca7733addd3a4d55ad4e13b67685"
+    },
+    {
+      "event_id": "data-20270105-jolts-75m",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.8,
+      "line_sha256": "084d7274e60222ddb8d7459d0771d65e5904e1e583b445aa28fb3199d31d8718"
+    },
+    {
+      "event_id": "mkt-20270105-spx-up",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "d6a20596186d102c50352e4cbebd1d434d37583b9408fec0f4bc680b4d5161c4"
+    },
+    {
+      "event_id": "mkt-20270108-spx-up",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "0a58dab767084dfcd4d81677409d299212a0907c685d375ee56f288e0bc9ebb2"
+    },
+    {
+      "event_id": "mkt-20270113-spx-up",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "ce201d7cabae78fc0a10049caf19f5a7c559d5d12d462ac9ee0e12043ea52f75"
+    },
+    {
+      "event_id": "mkt-20270110-btc-above-1227",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "4df4c498a12509072543214dc1d81cd0799825b0fa846229c05b5fa137764e78"
+    },
+    {
+      "event_id": "mkt-20270115-eth-above-1227",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.8,
+      "line_sha256": "a6b9d44a3d2fc38f19291fdf9330b88170a309a59668daa314914911caf64d37"
+    },
+    {
+      "event_id": "mkt-20270120-spx-above-1231",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.6,
+      "line_sha256": "ab8afa3269f61a2fce18020c923c89044964afceff6c65bad410aeacc595ea42"
+    },
+    {
+      "event_id": "wx-20270105-sf-60",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.3,
+      "line_sha256": "2f292d81848043e1ce60c31e793a699cf4e74e4f4d59b4863631fc8141d043cf"
+    },
+    {
+      "event_id": "wx-20270108-sf-58",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.3,
+      "line_sha256": "82db1b658ca48e7a8bc258586ca59c9076d49bc4f2df922145513d8fd8ef6326"
+    },
+    {
+      "event_id": "wx-20270106-nyc-40",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.3,
+      "line_sha256": "1b6b3ae1fd61c6aac05b0036b134e911b3ccc15b382f78f353afd1695f834b5b"
+    },
+    {
+      "event_id": "wx-20270110-nyc-38",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.9,
+      "line_sha256": "71b323a2a7909518567efdbd8dcaee828be6ce21a232031a3cda574cc39dab9c"
+    },
+    {
+      "event_id": "wx-20270107-chi-32",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.95,
+      "line_sha256": "e7e54651e73d122fe004d8bc8a4a6d0fd8b6daeedf5a2d807c2f91182df32783"
+    },
+    {
+      "event_id": "wx-20270112-chi-30",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.95,
+      "line_sha256": "02a692d8553e16e7a5e2dce350469bf6b4aa9e8c3b86ee153bc41dafad4593be"
+    },
+    {
+      "event_id": "wx-20270109-mia-76",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.3,
+      "line_sha256": "9c6b0af21da8de9eda8232269973dce5bb562edfb0cfc17247973f5c8afaa5e7"
+    },
+    {
+      "event_id": "wx-20270114-mia-74",
+      "model": "qwen2.5:7b-instruct",
+      "probability": 0.9,
+      "line_sha256": "897c828bd7926ddc10460d654b266d46c0891f4848868643aa0d5bcd526b4076"
+    }
+  ]
+}

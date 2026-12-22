@@ -1,0 +1,25 @@
+{
+  "model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "temperature": null,
+  "request_settings": {
+    "max_tokens": 4096,
+    "thinking": {
+      "type": "adaptive"
+    },
+    "output_config": {
+      "effort": "medium"
+    }
+  },
+  "started_utc": "2026-12-22T12:36:30.410807+00:00",
+  "finished_utc": "2026-12-22T12:39:31.949626+00:00",
+  "events_file": "events/pool_v1.jsonl",
+  "n_events": 32,
+  "n_predictions": 32,
+  "system_prompt_sha256": "275f8e09ecfab86121ae85a62978f3b87e53a9a63632c835581782e9e8dd7217",
+  "predictions_file": "predictions/batch1_claude-opus-5-5.jsonl",
+  "predictions_sha256": "33e482c532b7791175f3131ba821c8b173586a1b59c88b19c06c101bfec48ab5",
+  "raw_log_file": "predictions/batch1_claude-opus-5-5.raw.jsonl",
+  "raw_log_sha256": "e76ec8c93348b07b96fd5fcdd721534d0a58bf0acce543ba3688635aee42e944",
+  "rehearsal": false
+}
